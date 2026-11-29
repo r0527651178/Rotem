@@ -220,7 +220,7 @@
               { "title": "בית כנסת דביר", "folder": "dvir" },
               { "title": "ישיבת מקדש מלך", "folder": "mikdash-melech" },
 
-              { "title": "מרכז תורני \"בית הגיבורים\" בפסגת זאב", "folder": "merkaz-torani-pisgat-zeev" },
+              { "title": "מרכז תורני \"בית הגיבורים\" בפסגת זאב", "folder": "merkaz-torani-pisgat-zeev", "views": 2 },
               { "title": "בית הכנסת בית שלמה במבשרת", "folder": "beit-shlomo" },
               { "title": "ישיבת אור שמואל", "folder": "or-shmuel", "views": 2 },
               { "title": "בית כנסת בפסגת זאב", "folder": "pisgat-zeev" }
