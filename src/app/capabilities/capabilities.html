@@ -95,7 +95,7 @@
     }
 
     @for (src of [lb.images[lb.index]]; track src) {
-      <img class="lightbox__img" [src]="src" [srcset]="srcset(src)" sizes="100vw" alt="" (click)="$event.stopPropagation()" />
+      <img class="lightbox__img" [src]="src" alt="" (click)="$event.stopPropagation()" />
     }
 
     <span class="lightbox__count">{{ lb.index + 1 }} / {{ lb.images.length }}</span>

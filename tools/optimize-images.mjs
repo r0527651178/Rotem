@@ -1,8 +1,10 @@
 // Creates smaller WebP copies next to every JPG/PNG in public/images:
-//   1.jpg  ->  1.jpg.600.webp, 1.jpg.1200.webp, 1.jpg.1920.webp
+//   1.jpg  ->  1.jpg.600.webp, 1.jpg.1200.webp
 // (the source extension stays in the name, so 1.jpg and 1.png never collide)
 // The site picks one of them through `srcset` (see src/app/image-set.ts), so phones and small
-// tiles download ~50-200 KB instead of the ~800 KB original. The originals are never changed.
+// tiles download ~50-250 KB instead of the ~800 KB original. The originals are never changed and
+// stay the largest `srcset` candidate and the only file in the full-screen viewers, so enlarged
+// images keep full quality (a 1920px WebP is barely smaller than the 2000px JPG but visibly softer).
 // A copy is never larger than its source (no upscaling), so a narrow source gets the same
 // file under several names.
 //
@@ -14,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 // Keep in sync with IMAGE_WIDTHS in src/app/image-set.ts.
-const WIDTHS = [600, 1200, 1920];
-const QUALITY = 78;
+const WIDTHS = [600, 1200];
+const QUALITY = 85;
 const SOURCE = /\.(jpe?g|png)$/i;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'images');
@@ -47,7 +49,7 @@ for (const file of walk(root)) {
     await sharp(file)
       .rotate() // honour EXIF orientation
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: QUALITY, effort: 5 })
+      .webp({ quality: QUALITY, effort: 5, smartSubsample: true })
       .toFile(out);
     made++;
   }

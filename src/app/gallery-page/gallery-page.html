@@ -171,7 +171,7 @@
         >
           @let src = v.images[v.index];
           @if (!failed().has(src)) {
-            <img class="viewer__img" [src]="src" [srcset]="srcset(src)" sizes="100vw" alt="" (load)="playViewIn($event)" (error)="markFailed(src)" />
+            <img class="viewer__img" [src]="src" alt="" (load)="playViewIn($event)" (error)="markFailed(src)" />
           } @else {
             <div class="viewer__placeholder">
               <code dir="ltr">{{ src }}</code>
