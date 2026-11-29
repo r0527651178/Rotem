@@ -147,6 +147,15 @@ export const MOSAIC_TEMPLATES: MosaicTemplate[] = [
       { x: 0, y: 624, w: 1253, h: 745 },
     ],
   },
+  {
+    sketch: 40, // closing row of three: the right tile keeps the column of the page above, the left one is wider
+    height: 745,
+    slots: [
+      { x: 1274, y: 0, w: 644, h: 745 },
+      { x: 752, y: 0, w: 502, h: 745 },
+      { x: 0, y: 0, w: 732, h: 745 },
+    ],
+  },
 ];
 
 /**
