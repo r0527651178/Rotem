@@ -11,6 +11,7 @@ import {
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { ContentService, GalleryCategory, GalleryProject } from '../content';
+import { imageSrcset } from '../image-set';
 import { SiteFooter } from '../site-footer/site-footer';
 import {
   FALLBACK_SLOT,
@@ -114,6 +115,11 @@ export class GalleryPage {
 
   /** Placeholders for missing images are shown while developing, hidden on the live site. */
   protected readonly dev = isDevMode();
+  protected readonly srcset = imageSrcset;
+  /** sizes for a mosaic tile: its share of the page width (the mosaic spans the full width). */
+  protected tileSizes(widthPercent: number): string {
+    return `${Math.max(1, Math.ceil(widthPercent))}vw`;
+  }
   protected readonly failed = signal<ReadonlySet<string>>(new Set());
   protected readonly viewer = signal<ViewerState | null>(null);
 

@@ -10,6 +10,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { imageSrcset } from '../image-set';
 
 /** Duration of the wipe transition between slides (keep in sync with hero.scss). */
 const TRANSITION_MS = 1400;
@@ -22,6 +23,7 @@ const TRANSITION_MS = 1400;
 })
 export class Hero {
   readonly images = input<string[]>([]);
+  protected readonly srcset = imageSrcset;
   readonly intervalMs = input(6000);
   readonly tagline = input('');
 

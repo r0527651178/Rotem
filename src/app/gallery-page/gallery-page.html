@@ -107,7 +107,7 @@
                   (click)="open(tile)"
                 >
                   @if (!missing) {
-                    <img class="tile__img" [src]="tile.src" [style.object-position]="tile.pos ?? null" alt="" loading="lazy" decoding="async" (error)="markFailed(tile.src)" />
+                    <img class="tile__img" [src]="tile.src" [srcset]="srcset(tile.src)" [sizes]="tileSizes(tile.width)" [style.object-position]="tile.pos ?? null" alt="" loading="lazy" decoding="async" (error)="markFailed(tile.src)" />
                   } @else {
                     <span class="tile__placeholder" aria-hidden="true">
                       <code dir="ltr">{{ tile.src }}</code>
@@ -171,7 +171,7 @@
         >
           @let src = v.images[v.index];
           @if (!failed().has(src)) {
-            <img class="viewer__img" [src]="src" alt="" (load)="playViewIn($event)" (error)="markFailed(src)" />
+            <img class="viewer__img" [src]="src" [srcset]="srcset(src)" sizes="100vw" alt="" (load)="playViewIn($event)" (error)="markFailed(src)" />
           } @else {
             <div class="viewer__placeholder">
               <code dir="ltr">{{ src }}</code>
@@ -200,7 +200,7 @@
                 (click)="goToView(i)"
               >
                 @if (!failed().has(src)) {
-                  <img [src]="src" alt="" loading="lazy" (error)="markFailed(src)" />
+                  <img [src]="src" [srcset]="srcset(src)" sizes="120px" alt="" loading="lazy" (error)="markFailed(src)" />
                 }
               </button>
             }

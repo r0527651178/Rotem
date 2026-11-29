@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, input, signal } from '@angular/core';
 import { Capability } from '../content';
+import { imageSrcset } from '../image-set';
 import { RevealDirective } from '../reveal.directive';
 import { SiteNav } from '../site-nav';
 
@@ -16,6 +17,7 @@ interface LightboxState {
 })
 export class Capabilities {
   readonly items = input<Capability[]>([]);
+  protected readonly srcset = imageSrcset;
 
   protected readonly openId = signal<string | null>(null);
   protected readonly lightbox = signal<LightboxState | null>(null);

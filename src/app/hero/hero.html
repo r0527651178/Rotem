@@ -9,6 +9,8 @@
       >
         <img
           [src]="src"
+          [srcset]="srcset(src)"
+          sizes="100vw"
           alt=""
           [attr.loading]="i === 0 ? 'eager' : 'lazy'"
           [attr.fetchpriority]="i === 0 ? 'high' : null"

@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../content';
+import { imageSrcset } from '../image-set';
 import { SiteNav } from '../site-nav';
 
 @Component({
@@ -14,6 +15,7 @@ import { SiteNav } from '../site-nav';
 export class About {
   protected readonly content = inject(ContentService).content;
   protected readonly siteNav = inject(SiteNav);
+  protected readonly srcset = imageSrcset;
   protected readonly imageFailed = signal(false);
 
   protected readonly titleLetters = computed(() => Array.from(this.content()?.about.title ?? ''));

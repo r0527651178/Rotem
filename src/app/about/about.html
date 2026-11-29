@@ -6,7 +6,7 @@
         <div class="about__depth about__depth--image">
           <div class="about__image">
             @if (c.about.image && !imageFailed()) {
-              <img [src]="c.about.image" alt="" (error)="imageFailed.set(true)" />
+              <img [src]="c.about.image" [srcset]="srcset(c.about.image)" sizes="(max-width: 900px) 100vw, 50vw" alt="" (error)="imageFailed.set(true)" />
             } @else {
               <div class="about__placeholder"></div>
             }
