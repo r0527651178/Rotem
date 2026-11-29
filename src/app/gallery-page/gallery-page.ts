@@ -40,7 +40,7 @@ export interface Tile {
   /** Coloured sheets behind the card. */
   sheets?: [string, string];
   /** Always-visible caption, in % of the block. */
-  caption?: { left: number; top: number; width: number; align: string; over: boolean; band: boolean };
+  caption?: { left: number; top: number; width: number; align: string; over: boolean; band: boolean; sub?: string };
   z?: number;
   /** Fill the box even though the tile has a caption. */
   cover?: boolean;
@@ -348,6 +348,7 @@ export class GalleryPage {
             align: s.caption.align ?? 'right',
             over: !!s.caption.over,
             band: !!s.caption.band,
+            sub: s.caption.sub,
           },
           frame: s.frame && {
             left: px(s.frame.x),

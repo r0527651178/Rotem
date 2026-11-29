@@ -116,7 +116,7 @@
               { "title": "המכבים 68 בני ברק", "folder": "bnei-brak-maccabim-68" },
               { "title": "נורדו 36 ראשון לציון", "folder": "nordau-36", "views": 2 },
               { "title": "צג בנות 28 ראשון לציון", "folder": "tzag-banot-28", "views": 2 },
-              { "title": "המבנה של שיח סוד ברחוב זרצקי", "folder": "shiach-sod-zarzaki", "views": 3 },
+              { "title": "המבנה של שיח סוד ברחוב זרצקי", "folder": "shiach-sod-zarzaki", "views": 2 },
               { "title": "קאסוטו 11", "folder": "casuto-11", "views": 2 }
             ]
           },
@@ -128,19 +128,19 @@
             "projects": [
               { "title": "סלון אגודת אחים", "folder": "agudat-achim-salon" },
               { "title": "סלון נחלת אחים שדרות בן צבי", "folder": "ben-zvi-kitchen" },
-              { "title": "חדרי הנצחה בית הגיבורים", "folder": "beit-hagiborim-memorial", "views": 5 },
+              { "title": "חדרי הנצחה בית הגיבורים", "folder": "beit-hagiborim-memorial", "views": 6 },
               { "title": "סלון מטבח כרמי הנדיב", "folder": "karmei-hanadiv-kitchen" },
               { "title": "מבט לנוף צפחה שערי העיר", "folder": "shaarei-hair-view" },
               { "title": "לובי רכסים", "folder": "rechasim-lobby" },
               { "title": "בריכה על הגג במאפו 4", "folder": "mapu-rooftop-pool" },
               { "title": "סלון חסידי שטראוס", "folder": "strauss-salon" },
               { "title": "סלון נופי נחל צופים", "folder": "nachal-tzofim-salon" },
-              { "title": "ספריה בית הגיבורים", "folder": "beit-hagiborim-library", "views": 5 },
+              { "title": "ספריה בית הגיבורים", "folder": "beit-hagiborim-library", "views": 6 },
               { "title": "פנים קק\"ל", "folder": "kkl-interior" },
               { "title": "סלון קריית משה", "folder": "kiryat-moshe-salon" },
               { "title": "סלון במרחב", "folder": "bamerchav-salon" },
               { "title": "חדר פנימיה יקירי ירושלים", "folder": "yakirei-yerushalayim-dorm" },
-              { "title": "אודיטוריום", "folder": "auditorium" },
+              { "title": "אודיטוריום", "folder": "auditorium", "views": 6 },
               { "title": "פינת אוכל בקריית משה", "folder": "dining-corner" }
             ]
           }
@@ -232,7 +232,7 @@
             "projects": [
               { "title": "מקדש מלך פנים", "folder": "mikdash-melech" },
               { "title": "בית כנסת בית תפילה", "folder": "beit-tefila", "views": 5 },
-              { "title": "בית כנסת ביוף", "folder": "biuf" },
+              { "title": "בית כנסת בבאיוף", "folder": "biuf" },
               { "title": "עזרת נשים סטריקוב", "folder": "strikov-ezrat-nashim", "views": 6 },
 
               { "title": "חדר אוכל יקירי", "folder": "yakirei-dining" },

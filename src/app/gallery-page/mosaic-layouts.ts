@@ -24,6 +24,8 @@ export interface MosaicSlot extends MosaicBox {
     align?: 'left' | 'right' | 'center';
     /** The caption sits on the image itself (sketches 30, 31): no page-colour strip, a soft shadow instead. */
     over?: boolean;
+    /** A smaller second line under the caption (sketch 28, the designer's name). */
+    sub?: string;
     /**
      * A beige band with white text that names a whole group of tiles (brochures, sketches 35–37).
      * Put it on the group's last slot, so on phones it follows the group.
@@ -283,109 +285,115 @@ export const SYNAGOGUE_EXTERIOR_TEMPLATES: MosaicTemplate[] = [
   },
 ];
 /**
- * Sales-plans (2D) templates measured from sketches 27 (the page with the title and tabs)
- * and 28, normalised to width 1918. Plans sit on a black page, captions are always shown.
+ * Sales-plans (2D) templates measured from sketches 28 (the page with the title and tabs) and 29,
+ * normalised to width 1918. Plans sit on a black page, captions are always shown.
+ * Every box is the image's own frame placed so its visible content lands where the sketch
+ * draws it (the black margins of a plan are part of the frame). A caption box is the sketch text
+ * widened by the caption's side padding (0.4em), so the text itself sits where the sketch has it.
+ * Page 28 starts 175px below the sketch's top edge (the title and tabs sit above it).
  */
 export const SALES_PLANS_2D_TEMPLATES: MosaicTemplate[] = [
   {
-    sketch: 27, // three columns: cards with coloured sheets on the sides, tall plans in the middle
-    height: 1229,
+    sketch: 28, // three columns: cards with coloured sheets on the sides, tall plans in the middle
+    height: 1180,
     slots: [
       {
-        x: 1225, y: 78, w: 672, h: 477,
+        x: 1214, y: 78, w: 645, h: 456,
         sheets: ['#a3c477', '#c9dcae'],
-        caption: { x: 1224, y: 575, w: 400, align: 'left' },
+        caption: { x: 1200, y: 550, w: 300, align: 'left' },
       },
-      { x: 731, y: 5, w: 340, h: 686, caption: { x: 560, y: 160, w: 200, align: 'right' } },
+      { x: 720, y: -37, w: 373, h: 703, caption: { x: 585, y: 156, w: 220, align: 'right' } },
       {
-        x: 40, y: 80, w: 605, h: 528,
+        x: 77, y: 80, w: 581, h: 506,
         sheets: ['#5ec3cd', '#acdde2'],
-        caption: { x: 29, y: 618, w: 400, align: 'left' },
+        caption: { x: 59, y: 591, w: 300, align: 'left' },
       },
       {
-        x: 1242, y: 640, w: 645, h: 457,
+        x: 1231, y: 615, w: 610, h: 441,
         sheets: ['#3d3f7c', '#7a5ba5'],
-        caption: { x: 1279, y: 1122, w: 400, align: 'left' },
+        caption: { x: 1205, y: 1077, w: 300, align: 'left', sub: 'עיצוב: מרים שטאובר' },
       },
-      { x: 797, y: 707, w: 294, h: 516, caption: { x: 800, y: 768, w: 234, align: 'right' } },
       {
-        x: 96, y: 677, w: 527, h: 504,
+        x: 800, y: 677, w: 294, h: 497,
+        caption: { x: 808, y: 734, w: 300, align: 'right', over: true },
+      },
+      {
+        x: 132, y: 652, w: 506, h: 483,
         sheets: ['#bfae9b', '#dccfc1'],
-        caption: { x: 299, y: 1192, w: 310, align: 'right' },
+        caption: { x: 348, y: 1144, w: 300, align: 'right' },
       },
     ],
   },
   {
-    sketch: 28, // page 2, redesigned (הדמיות מכר דו ממדי חדש.png): gilboa and shaarei-hair on sheets, curved chaim plan bottom right
+    sketch: 29, // page 2: gilboa and shaarei-hair on sheets, curved chaim plan bottom right
     height: 1356,
     slots: [
       {
-        x: 1336, y: 0, w: 543, h: 414,
+        x: 1337, y: 0, w: 542, h: 412,
         sheets: ['#1f6f6a', '#134b4e'],
-        caption: { x: 1322, y: 436, w: 400, align: 'left' },
+        caption: { x: 1313, y: 434, w: 300, align: 'left' },
       },
-      { x: 889, y: 17, w: 376, h: 526, caption: { x: 1005, y: 585, w: 300, align: 'right' } },
+      { x: 888, y: 47, w: 376, h: 471, caption: { x: 972, y: 550, w: 300, align: 'right' } },
       {
-        x: 71, y: 40, w: 610, h: 453,
+        x: 71, y: 41, w: 610, h: 451,
         sheets: ['#e0bfa8', '#c9a58e'],
-        caption: { x: 404, y: 535, w: 322, align: 'right' },
+        caption: { x: 415, y: 511, w: 322, align: 'right' },
       },
-      { x: 1412, y: 472, w: 490, h: 845, caption: { x: 1508, y: 1298, w: 200, align: 'center' } },
+      { x: 1398, y: 592, w: 456, h: 569, caption: { x: 1391, y: 1265, w: 300, align: 'left' } },
       // T-shaped office plan: its box reaches under "שערי העיר" and "פרויקט השושנה", so it sits below them.
-      { x: 367, y: 414, w: 776, h: 420, z: 0, caption: { x: 1150, y: 815, w: 250, align: 'left' } },
-      { x: 40, y: 572, w: 316, h: 722, caption: { x: 372, y: 567, w: 300, align: 'left' } },
-      { x: 370, y: 850, w: 849, h: 443, caption: { x: 1226, y: 1265, w: 200, align: 'left' } },
+      { x: 367, y: 402, w: 779, h: 428, z: 0, caption: { x: 1138, y: 796, w: 300, align: 'left' } },
+      { x: 39, y: 565, w: 316, h: 728, caption: { x: 359, y: 579, w: 300, align: 'left' } },
+      { x: 367, y: 845, w: 853, h: 445, caption: { x: 1231, y: 1265, w: 200, align: 'left' } },
     ],
   },
 ];
 /**
  * Sales-plans (3D) templates measured from sketches 30 (the page with the title and tabs),
- * 31 and 29, normalised to width 1918. Photos fill their box ('cover'); plans on black show
- * whole ('contain'), so a few boxes are taller than in the sketch, which stretched the plans.
+ * 31 and 32, normalised to width 1918. Photos fill their box ('cover'); plans on black show
+ * whole ('contain'). The sketch stretches the "שיח סוד" floor and the office floor, so those
+ * keep their proportions inside the sketch's box instead.
+ * Page 30 starts 164px below the sketch's top edge (the title and tabs sit above it).
  */
 export const SALES_PLANS_3D_TEMPLATES: MosaicTemplate[] = [
   {
-    sketch: 30, // two rows: narrow photo on the left, wide one on the right
-    height: 1200,
+    sketch: 30, // two rows: a narrow photo on the left, a wide one on the right
+    height: 1130,
     slots: [
       {
-        x: 707, y: 43, w: 1210, h: 515, fit: 'cover',
-        caption: { x: 1309, y: 2, w: 400, align: 'right' },
+        x: 715, y: 41, w: 1164, h: 499, fit: 'cover',
+        caption: { x: 1343, y: 3, w: 500, align: 'right' },
       },
       {
-        x: 5, y: 45, w: 684, h: 513, fit: 'cover',
-        caption: { x: 85, y: 85, w: 300, align: 'left', over: true },
+        x: 41, y: 43, w: 661, h: 497, fit: 'cover',
+        caption: { x: 49, y: 3, w: 400, align: 'left' },
       },
-      { x: 691, y: 590, w: 1227, h: 560, caption: { x: 860, y: 1155, w: 300, align: 'left' } },
-      {
-        x: 5, y: 628, w: 684, h: 485, fit: 'cover',
-        caption: { x: 85, y: 1138, w: 300, align: 'left' },
-      },
+      { x: 901, y: 547, w: 819, h: 491, caption: { x: 739, y: 983, w: 300, align: 'left', over: true } },
+      { x: 41, y: 602, w: 662, h: 470, caption: { x: 49, y: 1085, w: 400, align: 'left' } },
     ],
   },
   {
-    sketch: 31, // tall garden plan and a plan below it on the left, two wide images on the right
-    height: 1370,
+    sketch: 31, // a tall garden plan and a plan below it on the left, two wide images on the right
+    height: 1356,
     slots: [
-      { x: 729, y: 40, w: 1176, h: 563, caption: { x: 745, y: 545, w: 300, align: 'left' } },
+      { x: 721, y: -3, w: 1150, h: 549, caption: { x: 728, y: 427, w: 300, align: 'left' } },
       {
-        x: 34, y: 5, w: 575, h: 855,
-        caption: { x: 269, y: 645, w: 200, align: 'left', over: true },
+        x: 54, y: -5, w: 575, h: 819,
+        caption: { x: 192, y: 620, w: 300, align: 'center', over: true },
       },
       {
-        x: 713, y: 615, w: 1192, h: 700, fit: 'cover',
-        caption: { x: 711, y: 1332, w: 400, align: 'left' },
+        x: 722, y: 560, w: 1144, h: 692, fit: 'cover',
+        caption: { x: 742, y: 1272, w: 500, align: 'left' },
       },
       // No title in the sketch.
-      { x: 0, y: 872, w: 629, h: 478 },
+      { x: 30, y: 833, w: 618, h: 460 },
     ],
   },
   {
-    sketch: 29, // closing strip: wide office floor, small apartment on the left
-    height: 560,
+    sketch: 32, // closing strip: wide office floor, small apartment on the left
+    height: 567,
     slots: [
-      { x: 631, y: 80, w: 1268, h: 470, caption: { x: 605, y: 35, w: 300, align: 'center' } },
-      { x: 97, y: 75, w: 487, h: 415, caption: { x: 146, y: 35, w: 300, align: 'center' } },
+      { x: 728, y: 33, w: 1035, h: 414, caption: { x: 636, y: 37, w: 300, align: 'center' } },
+      { x: 80, y: 59, w: 538, h: 433, caption: { x: 216, y: 35, w: 300, align: 'center' } },
     ],
   },
 ];

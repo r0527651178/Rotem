@@ -143,7 +143,7 @@
                     [style.--w.%]="cap.width"
                     [style.text-align]="cap.align"
                     [style.--d]="tile.index % 7"
-                  ><span>{{ tile.project.title }}</span></span>
+                  ><span>{{ tile.project.title }}</span>@if (cap.sub) {<small class="tile-caption__sub">{{ cap.sub }}</small>}</span>
                 }
               }
             </div>

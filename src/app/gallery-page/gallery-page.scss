@@ -395,6 +395,13 @@
   }
 }
 
+// Second line under a caption (the designer's name, sketch 28): smaller, on its own line.
+.tile-caption__sub {
+  display: block;
+  padding-inline: 0.4em;
+  font-size: 0.78em;
+  line-height: 1.3;
+}
 /* ---------- Brochures (sketches 35–37): pages with a band under each brochure ---------- */
 // A missing page keeps its slot on the live site, so the rest of the sketch stays in place.
 .tile--gone {
