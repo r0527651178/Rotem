@@ -52,8 +52,8 @@
   "hero": {
     "intervalMs": 6000,
     "tagline": "אדריכלות מתחילה בדמיון – אנחנו נותנים לה צורה!",
+    "video": "images/hero-options/option-2/video.mp4",
     "images": [
-      "images/hero/1.jpg",
       "images/hero/2.jpg",
       "images/hero/3.jpg",
       "images/hero/4.jpg",
@@ -61,6 +61,13 @@
     ]
   },
   "heroOptions": {
+    "original": [
+      "images/hero/1.jpg",
+      "images/hero/2.jpg",
+      "images/hero/3.jpg",
+      "images/hero/4.jpg",
+      "images/hero/5.jpg"
+    ],
     "1": [
       "images/hero-options/option-1/1.jpg",
       "images/hero/2.jpg",
@@ -68,16 +75,7 @@
       "images/hero/4.jpg",
       "images/hero/5.jpg"
     ],
-    "2": { "video": "images/hero-options/option-2/video.mp4" },
-    "3": {
-      "video": "images/hero-options/option-2/video.mp4",
-      "images": [
-        "images/hero/2.jpg",
-        "images/hero/3.jpg",
-        "images/hero/4.jpg",
-        "images/hero/5.jpg"
-      ]
-    }
+    "2": { "video": "images/hero-options/option-2/video.mp4" }
   },
   "capabilitiesTitle": "היכולות שלנו",
   "capabilities": [

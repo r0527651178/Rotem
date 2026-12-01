@@ -91,7 +91,7 @@ export interface SiteContent {
   menuTagline: string;
   menu: MenuItem[];
   about: AboutContent;
-  hero: { intervalMs: number; tagline: string; images: string[] };
+  hero: { intervalMs: number; tagline: string; images: string[]; video?: string };
   /** Alternative hero image lists for client review, shown at /hero/<key> (the home page is unchanged). */
   heroOptions?: Record<string, string[] | { video: string; images?: string[] }>;
   capabilitiesTitle: string;

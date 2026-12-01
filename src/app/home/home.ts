@@ -27,6 +27,7 @@ export class Home {
   });
   protected readonly heroVideo = computed(() => {
     const o = this.heroOption();
-    return o && !Array.isArray(o) ? o.video : null;
+    if (o) return Array.isArray(o) ? null : o.video;
+    return this.content()?.hero.video ?? null;
   });
 }
