@@ -1,16 +1,19 @@
 <section id="top" class="hero" aria-roledescription="carousel" aria-label="פרויקטים נבחרים">
   <div class="hero__stage">
-    @if (video(); as v) {
+    @if (showVideo()) {
       <video
         #vid
         class="hero__video"
-        [src]="v"
+        [src]="video()"
         [muted]="true"
-        [loop]="true"
+        [loop]="loopVideo()"
         autoplay
         playsinline
         preload="auto"
-        (loadedmetadata)="vid.muted = true; vid.play()"
+        (loadedmetadata)="vid.muted = true; vid.play(); onVideoMeta(vid.duration)"
+        (playing)="videoPlaying.set(true)"
+        (ended)="onVideoEnded()"
+        (error)="onVideoEnded()"
       ></video>
     } @else {
     @for (src of visibleImages(); track src; let i = $index) {
@@ -49,8 +52,22 @@
     </div>
   }
 
-  @if (visibleImages().length > 1) {
+  @if (cycle() || visibleImages().length > 1) {
     <div class="dots" role="tablist" aria-label="בחירת תמונה">
+      @if (cycle()) {
+        <button
+          type="button"
+          role="tab"
+          class="dot dot--video"
+          [class.dot--active]="showVideo() && videoPlaying()"
+          [style.--vd]="videoSec() + 's'"
+          [attr.aria-selected]="showVideo()"
+          aria-label="סרטון"
+          (click)="goToVideo()"
+        >
+          <span class="dot__fill"></span>
+        </button>
+      }
       @for (src of visibleImages(); track src; let i = $index) {
         <button
           type="button"

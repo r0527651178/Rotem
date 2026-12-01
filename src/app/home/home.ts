@@ -21,7 +21,9 @@ export class Home {
   });
   protected readonly heroImages = computed(() => {
     const o = this.heroOption();
-    return Array.isArray(o) ? o : (this.content()?.hero.images ?? []);
+    if (Array.isArray(o)) return o;
+    if (o) return o.images ?? [];
+    return this.content()?.hero.images ?? [];
   });
   protected readonly heroVideo = computed(() => {
     const o = this.heroOption();

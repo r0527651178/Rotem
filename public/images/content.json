@@ -68,7 +68,16 @@
       "images/hero/4.jpg",
       "images/hero/5.jpg"
     ],
-    "2": { "video": "images/hero-options/option-2/video.mp4" }
+    "2": { "video": "images/hero-options/option-2/video.mp4" },
+    "3": {
+      "video": "images/hero-options/option-2/video.mp4",
+      "images": [
+        "images/hero/2.jpg",
+        "images/hero/3.jpg",
+        "images/hero/4.jpg",
+        "images/hero/5.jpg"
+      ]
+    }
   },
   "capabilitiesTitle": "היכולות שלנו",
   "capabilities": [
