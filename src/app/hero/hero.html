@@ -1,5 +1,18 @@
 <section id="top" class="hero" aria-roledescription="carousel" aria-label="פרויקטים נבחרים">
   <div class="hero__stage">
+    @if (video(); as v) {
+      <video
+        #vid
+        class="hero__video"
+        [src]="v"
+        [muted]="true"
+        [loop]="true"
+        autoplay
+        playsinline
+        preload="auto"
+        (loadedmetadata)="vid.muted = true; vid.play()"
+      ></video>
+    } @else {
     @for (src of visibleImages(); track src; let i = $index) {
       <div
         class="slide"
@@ -21,6 +34,7 @@
       <div class="hero__placeholder">
         <span>הוסיפו תמונות לתיקייה <code>public/images/hero</code></span>
       </div>
+    }
     }
     <div class="hero__shade" aria-hidden="true"></div>
   </div>

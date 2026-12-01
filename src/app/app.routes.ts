@@ -3,6 +3,8 @@ import { Home } from './home/home';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'ROTEM | רותם הדמיות אדריכליות' },
+  // Hero image options for client review: /hero/1, /hero/2 ... (lists in content.json "heroOptions").
+  { path: 'hero/:option', component: Home, title: 'ROTEM' },
   {
     path: 'about',
     loadComponent: () => import('./about/about').then((m) => m.About),

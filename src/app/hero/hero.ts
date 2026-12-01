@@ -23,6 +23,8 @@ const TRANSITION_MS = 1400;
 })
 export class Hero {
   readonly images = input<string[]>([]);
+  /** When set, a looping muted video replaces the image slideshow. */
+  readonly video = input<string | null>(null);
   protected readonly srcset = imageSrcset;
   readonly intervalMs = input(6000);
   readonly tagline = input('');

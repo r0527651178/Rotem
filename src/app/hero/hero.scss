@@ -20,6 +20,14 @@
   will-change: transform;
 }
 
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 /* ---------- Slides: right-to-left wipe + Ken Burns ---------- */
 .slide {
   position: absolute;

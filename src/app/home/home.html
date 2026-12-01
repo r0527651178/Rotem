@@ -1,6 +1,6 @@
-﻿@if (content(); as c) {
+@if (content(); as c) {
   <main>
-    <app-hero [images]="c.hero.images" [intervalMs]="c.hero.intervalMs" [tagline]="c.hero.tagline" />
+    <app-hero [images]="heroImages()" [video]="heroVideo()" [intervalMs]="c.hero.intervalMs" [tagline]="c.hero.tagline" />
     <app-capabilities [items]="c.capabilities" />
     <app-stats [items]="c.stats" />
   </main>
