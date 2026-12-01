@@ -1,4 +1,4 @@
-:host {
+﻿:host {
   display: contents;
 }
 
@@ -494,3 +494,65 @@
     width: 56px;
   }
 }
+
+/* ---------- Quick nav (the footer's bottom nav, compact, shown once scrolled) ---------- */
+.quick-nav {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: 56vw;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    visibility 0s linear 0.4s;
+
+  .header--scrolled:not(.header--open) & {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  li + li::before {
+    content: '|';
+    margin: 0 0.5em;
+    color: #8a8178;
+  }
+
+  a {
+    font-family: var(--font-cond, var(--font-display));
+    font-stretch: 80%;
+    font-size: clamp(11px, 0.95vw, 15px);
+    color: #a59a8f;
+    text-decoration: none;
+    transition: color 0.3s;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current='page'] {
+      color: var(--beige);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    display: none;
+  }
+}
+

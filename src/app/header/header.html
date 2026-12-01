@@ -17,6 +17,22 @@
     <span class="burger__line burger__line--3"></span>
   </button>
 
+  <nav class="quick-nav" aria-label="ניווט מהיר" [attr.aria-hidden]="!scrolled() || menuOpen()">
+    <ul>
+      @for (item of nav(); track item.target) {
+        <li>
+          <a
+            href="#"
+            [attr.tabindex]="scrolled() && !menuOpen() ? null : -1"
+            [attr.aria-current]="siteNav.isActive(item.target) ? 'page' : null"
+            (click)="$event.preventDefault(); go(item.target)"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
   <a class="brand" href="#" (click)="$event.preventDefault(); go('top')" aria-label="ROTEM - עמוד הבית">
     <!-- The copper R as a flat beige mark: the logo file is used as a mask. -->
     <span class="brand__mark" aria-hidden="true" [style.--logo]="'url(' + menuLogo() + ')'"></span>
