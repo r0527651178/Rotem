@@ -219,7 +219,7 @@
       "gallery": [],
       "galleryPage": {
         "title": "מבנים תורניים",
-        "defaultCategory": "interior",
+        "defaultCategory": "exterior",
         "categories": [
           {
             "id": "exterior",
