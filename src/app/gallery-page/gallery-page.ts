@@ -165,7 +165,7 @@ export class GalleryPage {
     const title = inject(Title);
     effect(() => {
       const name = this.fullTitle();
-      if (name) title.setTitle(`${name} | ROTEM`);
+      if (name) title.setTitle(`${name} | תמר רותם TAMAR ROTEM`);
     });
   }
 
